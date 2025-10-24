@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FortiSwitch MAC Address Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 FortiSwitch MAC Address Manager</h1>
+            <p class="subtitle">Release sticky MAC addresses from FortiSwitch ports</p>
+        </header>
+
+        <div class="card">
+            <!-- Step 1: Router IP -->
+            <div id="step1" class="step active">
+                <h2>Step 1: Router Connection</h2>
+                <div class="form-group">
+                    <label for="routerIP">FortiGate Router IP Address:</label>
+                    <input type="text" id="routerIP" placeholder="e.g., 192.168.1.1" />
+                </div>
+                <div class="form-group">
+                    <label for="switchSerial">FortiSwitch Serial Number:</label>
+                    <input type="text" id="switchSerial" placeholder="e.g., FS108E4Q18000001" />
+                </div>
+                <button id="connectBtn" class="btn btn-primary">Connect to Switch</button>
+            </div>
+
+            <!-- Step 2: Port Selection -->
+            <div id="step2" class="step hidden">
+                <h2>Step 2: Port Selection</h2>
+                <div class="connection-info">
+                    <p>✓ Connected to Router: <span id="displayRouterIP"></span></p>
+                    <p>✓ Accessing Switch: <span id="displaySwitchSerial"></span></p>
+                </div>
+                <div class="form-group">
+                    <label for="portNumber">Port Number to Release:</label>
+                    <input type="text" id="portNumber" placeholder="e.g., port1 or 1" />
+                </div>
+                <button id="checkPortBtn" class="btn btn-primary">Check Port</button>
+                <button id="backToStep1" class="btn btn-secondary">Back</button>
+            </div>
+
+            <!-- Step 3: Port Status -->
+            <div id="step3" class="step hidden">
+                <h2>Step 3: Port Status</h2>
+                <div id="portStatus" class="status-box"></div>
+                <div id="macInfo" class="mac-info hidden">
+                    <h3>Sticky MAC Address Found:</h3>
+                    <div class="mac-display">
+                        <span id="macAddress"></span>
+                    </div>
+                    <button id="releaseBtn" class="btn btn-danger">Release MAC Address</button>
+                </div>
+                <div id="noMacInfo" class="info-box hidden">
+                    <p>ℹ️ No sticky MAC address configured on this port.</p>
+                </div>
+                <button id="checkAnotherPort" class="btn btn-secondary">Check Another Port</button>
+            </div>
+
+            <!-- Step 4: Release Confirmation -->
+            <div id="step4" class="step hidden">
+                <h2>Step 4: Release Complete</h2>
+                <div class="success-box">
+                    <h3>✓ MAC Address Released Successfully</h3>
+                    <div class="release-details">
+                        <p><strong>Port:</strong> <span id="releasedPort"></span></p>
+                        <p><strong>MAC Address:</strong> <span id="releasedMAC"></span></p>
+                    </div>
+                    <div class="warning-box">
+                        <p>⚠️ <strong>Important:</strong> Please reboot the FortiSwitch for changes to take effect.</p>
+                        <p class="command-hint">Command: <code>execute switch-controller switch-action reboot &lt;serial-number&gt;</code></p>
+                    </div>
+                </div>
+                <button id="releaseAnother" class="btn btn-primary">Release Another Port</button>
+                <button id="resetApp" class="btn btn-secondary">Start Over</button>
+            </div>
+
+            <!-- Command Log -->
+            <div id="commandLog" class="command-log hidden">
+                <h3>Command Log</h3>
+                <div id="logContent" class="log-content"></div>
+                <button id="toggleLog" class="btn-link">Show/Hide Commands</button>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p>Executing commands...</p>
+        </div>
+
+        <!-- Error Display -->
+        <div id="errorBox" class="error-box hidden">
+            <h3>❌ Error</h3>
+            <p id="errorMessage"></p>
+            <button id="closeError" class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>FortiSwitch MAC Manager v1.0 | For FortiOS/FortiSwitch Management</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
